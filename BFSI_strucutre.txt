@@ -1,0 +1,54 @@
+capstone-regulatory-rag/
+│
+├── app/                          # FastAPI application (Phase 4)
+│   ├── main.py                   # API entry point
+│   ├── routes.py                 # API endpoints
+│   ├── dependencies.py          # DB + LLM dependencies
+│
+├── ingestion/                   # Phase 1: Data ingestion pipeline
+│   ├── load_pdf.py              # PDF loader
+│   ├── chunking.py              # Text splitting logic
+│   ├── embeddings.py            # Google embeddings
+│   ├── store.py                 # Store into PostgreSQL
+│   ├── pipeline.py              # RUN FULL INGESTION PIPELINE
+│
+├── retrieval/                   # Phase 2: Search layer
+│   ├── vector_search.py         # pgvector cosine search
+│   ├── hybrid_search.py         # BM25 + vector fusion
+│   ├── reranker.py              # optional ranking improvement
+│
+├── llm/                         # Phase 3: Gemini + prompting
+│   ├── gemini_client.py         # Gemini API wrapper
+│   ├── prompt_templates.py      # system + RAG prompts
+│   ├── response_builder.py      # formats final answer + citations
+│
+├── db/
+│   ├── connection.py            # PostgreSQL connection
+│   ├── schema.sql               # pgvector tables
+│   ├── init_db.py               # auto DB setup script
+│
+├── models/
+│   ├── request_model.py         # Pydantic request schema
+│   ├── response_model.py        # Pydantic response schema
+│
+├── config/
+│   ├── settings.py              # env variables, keys
+│
+├── tests/
+│   ├── test_ingestion.py
+│   ├── test_retrieval.py
+│   ├── test_api.py
+│
+├── data/                        # INPUT PDFs
+│   ├── rbi/
+│   ├── sebi/
+│   ├── basel/
+│
+├── logs/
+│   ├── ingestion.log
+│   ├── api.log
+│
+├── requirements.txt
+├── .env
+├── README.md
+└── docker-compose.yml
